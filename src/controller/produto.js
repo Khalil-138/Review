@@ -7,18 +7,25 @@ class controllerProduto {
                 data: produtos
             })
         } catch (error) {
-            res.status(500).send({ msg: error. message })
+            res.status(500).send({ msg: error.message })
         }
     }
- 
+
     async PegarUm(req, res) {
         try {
-            res.status(200).send('oi')
+            const id = req.params.id
+
+            const produto = await ServiceProduto.PegarUm(id)
+
+            res.status(200).send({
+                data: produto
+                //sfiuasgidasb
+            })
         } catch (error) {
-            res.status(500).send({ msg: error. message })
+            res.status(500).send({ msg: error.message })
         }
     }
- 
+
     async Criar(req, res) {
         try {
             //precisamos pegar os valores do body
@@ -26,25 +33,40 @@ class controllerProduto {
             await ServiceProduto.Criar(nome, disponivel, qtde)
             res.status(201).send()
         } catch (error) {
-            res.status(500).send({ msg: error. message })
+            res.status(500).send({ msg: error.message })
         }
     }
- 
+
     async Alterar(req, res) {
         try {
-            res.status(200).send('oi')
+            const id = req.params.id
+           // const { nome, disponivel, qtde, } = req.body
+           const nome = req.body?.nome
+           const disponivel = req.body?.disponivel
+           const qtde = req.body?.qtde
+           //console.log(nome, disponivel, qtde)
+
+            await ServiceProduto.Alterar(id, nome, disponivel, qtde)
+
+            res.status(200).send({
+                msg: 'Produtor alterado com sucesso'
+            })
         } catch (error) {
-            res.status(500).send({ msg: error. message })
+            res.status(500).send({ msg: error.message })
         }
     }
- 
+
     async Deletar(req, res) {
-        try {
-            res.status(200).send('oi')
+        try{
+            const id = req.params.id
+
+           await ServiceProduto.Deletar(id)
+
+            res.status(204).send()
         } catch (error) {
-            res.status(500).send({ msg: error. message })
+            res.status(500).send({ msg: error.message })
         }
     }
 }
- 
+
 export default new controllerProduto()
